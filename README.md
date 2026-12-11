@@ -1,1 +1,1 @@
-# new project and this project is created from local. now i am ready to win .
+# this project is created from local and now i am ready to win.
