@@ -1,0 +1,195 @@
+/* Make navbar sticky at the top with a background color and set height */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  background-color: #ffffff !important; /* Change this color if you want a different background */
+  height: 5rem; /* Adjust this height as needed */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+/* Vertically center items inside the navbar if you change the height */
+.navbar .container-fluid {
+  height: 100%;
+}
+
+/* Simple Brand Color */
+.fa-fly {
+  color: #fe424d !important;
+  font-size: 2rem;
+}
+
+/* Simple Link Hover Color */
+.navbar-nav .nav-link:hover {
+  color: #fe424d !important;
+}
+
+/*footer*/
+/* Footer Main Container */
+footer {
+  background-color: #f8f9fa;
+  border-top: 1px solid #e9ecef;
+  padding: 2.5rem 0;
+  color: #495057;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Flexbox Layout for Footer Content */
+.f-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  text-align: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* Social Icons Styling */
+.f-info-social {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.f-info-social i {
+  font-size: 1.5rem;
+  color: #495057;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    color 0.2s ease;
+}
+
+.f-info-social i:hover {
+  color: #ff385c; /* Catchy accent color (Airbnb-style coral pink works great for travel themes) */
+  transform: translateY(-3px);
+}
+
+/* Brand/Copyright Styling */
+.f-info-brand {
+  font-weight: 500;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+}
+
+/* Footer Links Styling */
+.f-info-links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.f-info-links a {
+  color: #6c757d;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.2s ease;
+}
+
+.f-info-links a:hover {
+  color: #212529;
+  text-decoration: underline;
+}
+
+/* Card Container */
+.listing-card {
+  border: 1px solid #e0e0e0 !important; /* Crisp, sharp border */
+  border-radius: 0px !important; /* Removes rounded corners for a sharp look */
+  margin-bottom: 2rem;
+  background: #ffffff;
+  transition: all 0.3s ease; /* Smooth transition for hover effects */
+}
+
+/* Image Styling */
+.listing-img {
+  height: 20rem !important;
+  object-fit: cover !important;
+  border-radius: 0px !important; /* Sharp edges on the image too */
+}
+
+/* Card Body */
+.card-body {
+  padding: 1rem !important;
+}
+
+.card-text {
+  font-weight: 400;
+  color: #222222;
+}
+
+/* Remove default link underlines */
+.listing-link {
+  text-decoration: none !important;
+}
+
+/* Colorful Hovering Effect */
+.listing-card:hover {
+  transform: translateY(-6px);
+  /* Creates a colorful, vibrant glowing shadow on hover */
+  box-shadow:
+    0 10px 20px rgba(255, 56, 92, 0.25),
+    0 6px 6px rgba(0, 166, 153, 0.15) !important;
+  border-color: #ff385c !important; /* Changes border color on hover */
+}
+
+/* 1. Add curves and border to the outer card */
+.listing-card {
+  border: 1px solid rgba(0, 0, 0, 0.12) !important;
+  border-radius: 1rem !important;
+  overflow: hidden; /* Keeps the image neatly inside the curved edges */
+}
+
+/* 2. Curve the top corners of the image to match the card */
+.listing-img {
+  border-top-left-radius: 1rem !important;
+  border-top-right-radius: 1rem !important;
+}
+
+/* 3. Darken the border slightly when hovering */
+.listing-card:hover {
+  border-color: rgba(0, 0, 0, 0.25) !important;
+}
+
+/* Style the form title */
+h3 {
+  font-weight: 600;
+  color: #222222;
+  margin-bottom: 1.5rem;
+}
+
+/* Give inputs and textareas a soft modern border and padding */
+.form-control {
+  border-radius: 0.5rem !important;
+  padding: 0.75rem 1rem !important;
+  border: 1px solid #b0b0b0 !important;
+  font-size: 0.95rem;
+}
+
+/* Modern focus state (glowing border when typing) */
+.form-control:focus {
+  border-color: #222222 !important;
+  box-shadow: 0 0 0 2px rgba(34, 34, 34, 0.1) !important;
+}
+
+/* Style form labels to look neat and clean */
+.form-label {
+  font-weight: 500;
+  color: #222222;
+  margin-bottom: 0.4rem;
+}
+
+/* Modern styled submit button */
+.btn-dark {
+  background-color: #fe385c !important; /* Airbnb brand coral-pink accent, or keep #222222 for black */
+  border: none !important;
+  border-radius: 0.5rem !important;
+  padding: 0.75rem 1.5rem !important;
+  font-weight: 600;
+  width: 100%; /* Makes the button stretch nicely across the form */
+  transition: background-color 0.2s ease;
+}
+
+.btn-dark:hover {
+  background-color: #e00b41 !important;
+}
