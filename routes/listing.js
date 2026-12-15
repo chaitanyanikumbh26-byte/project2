@@ -6,7 +6,12 @@ const ExpressError = require("../utils/expressError.js");
 const { listingSchema } = require("../schema.js");
 
 const validateListing = (req, res, next) => {
+  console.log("FULL BODY:", req.body);
+  console.log("IMAGE VALUE:", req.body.listing?.image);
+  console.log("IMAGE TYPE:", typeof req.body.listing?.image);
+console.log(req.body);
   let { error } = listingSchema.validate(req.body);
+
   if (error) {
     let errMsg = error.details.map((el) => el.message).join(",");
     throw new ExpressError(400, errMsg);
@@ -14,7 +19,6 @@ const validateListing = (req, res, next) => {
     next();
   }
 };
-
 router.get(
   "/",
   wrapAsync(async (req, res) => {

@@ -12,6 +12,8 @@ const { listingSchema } = require("./schema.js");
 const { reviewSchema } = require("./schema.js");
 
 const listings = require("./routes/listing.js");
+const reviews = require("./routes/review.js");
+
 
 app.engine("ejs", ejsMate);
 app.use(express.urlencoded({ extended: true }));
@@ -39,46 +41,12 @@ app.get("/", (req, res) => {
   res.send("working");
 });
 
-const validateReview = (req, res, next) => {
-  let { error } = reviewSchema.validate(req.body);
-  if (error) {
-    let errMsg = error.details.map((el) => el.message).join(",");
-    throw new ExpressError(400, errMsg);
-  } else {
-    next();
-  }
-};
+
 
 app.use("/listings", listings);
+app.use("/listings", reviews);
 
-// Delete Review Route
-app.delete("/listings/:id/reviews/:reviewId", async (req, res) => {
-  let { id, reviewId } = req.params;
 
-  // Remove the review ID from the listing's 'reviews' array using $pull
-  await Listing.findByIdAndUpdate(id, { $pull: { reviews: reviewId } });
-
-  // Delete the review document itself from the Reviews collection
-  await Review.findByIdAndDelete(reviewId);
-
-  res.redirect(`/listings/${id}`);
-});
-
-//  Reviews Post Route
-app.post(
-  "/listings/:id/reviews",
-  validateReview,
-  wrapAsync(async (req, res) => {
-    let listing = await Listing.findById(req.params.id);
-    let newReview = new Review(req.body.review);
-
-    listing.reviews.push(newReview);
-
-    await newReview.save();
-    await listing.save();
-    res.redirect(`/listings/${listing._id}`);
-  }),
-);
 
 app.use((req, res, next) => {
   next(new ExpressError(404, "Page Not Found"));
