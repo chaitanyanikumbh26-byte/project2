@@ -11,7 +11,7 @@ const ExpressError = require("./utils/expressError.js");
 const { listingSchema } = require("./schema.js");
 const { reviewSchema } = require("./schema.js");
 const session = require("express-session");
-
+const flash = require("connect-flash");
 const listings = require("./routes/listing.js");
 const reviews = require("./routes/review.js");
 
@@ -38,21 +38,32 @@ async function main() {
 
 
 const sessionOptions = {
-  secret: "mysupersecretcode", // Use an environment variable in production
+  secret: "mysecretcode",
   resave: false,
   saveUninitialized: true,
   cookie: {
-   expires: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
-    maxAge: 7 * 24 * 60 * 60 * 1000,
-    httpOnly: true, // Prevents client-side JS from accessing the cookie
+    expires: Date.now() + 1000 * 60 * 60 * 24 * 3,
+    maxAge: 1000 * 60 * 60 * 24 * 3,
+    httpOnly: true
   },
 };
-app.use(session(sessionOptions));
+
 app.get("/", (req, res) => {
   console.log("connected");
   res.send("working");
 });
 
+
+
+
+app.use(session(sessionOptions));
+app.use(flash());
+
+app.use((req, res, next) => {
+  res.locals.success = req.flash("success");
+  res.locals.error = req.flash("error");
+  next();
+});
 app.use("/listings", listings);
 app.use("/listings", reviews);
 
