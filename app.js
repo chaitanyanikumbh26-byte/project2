@@ -10,10 +10,10 @@ const wrapAsync = require("./utils/wrapAsync.js");
 const ExpressError = require("./utils/expressError.js");
 const { listingSchema } = require("./schema.js");
 const { reviewSchema } = require("./schema.js");
+const session = require("express-session");
 
 const listings = require("./routes/listing.js");
 const reviews = require("./routes/review.js");
-
 
 app.engine("ejs", ejsMate);
 app.use(express.urlencoded({ extended: true }));
@@ -36,17 +36,25 @@ async function main() {
   console.log("connect to monogo");
 }
 
+
+const sessionOptions = {
+  secret: "mysupersecretcode", // Use an environment variable in production
+  resave: false,
+  saveUninitialized: true,
+  cookie: {
+   expires: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
+    maxAge: 7 * 24 * 60 * 60 * 1000,
+    httpOnly: true, // Prevents client-side JS from accessing the cookie
+  },
+};
+app.use(session(sessionOptions));
 app.get("/", (req, res) => {
   console.log("connected");
   res.send("working");
 });
 
-
-
 app.use("/listings", listings);
 app.use("/listings", reviews);
-
-
 
 app.use((req, res, next) => {
   next(new ExpressError(404, "Page Not Found"));
